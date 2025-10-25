@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - IFMine DBZ</title>
+    <meta name="description" content="Painel Administrativo - IFMine VIPs Dragon Block C">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body class="auth-page">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--dbz-dark);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    ">
+        <img src="assets/ifmine-logo.png" alt="IFMine" style="height: 80px; margin-bottom: 2rem;">
+        <div class="loading-spinner" style="
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 107, 0, 0.3);
+            border-top: 4px solid var(--dbz-orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        "></div>
+        <p style="margin-top: 1rem; color: var(--dbz-orange);">Carregando...</p>
+    </div>
+
+    <div class="auth-container" style="max-width: 1200px;">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <img src="assets/ifmine-logo.png" alt="IFMine" class="auth-logo">
+                <h2>Área Administrativa</h2>
+                <p>Painel de Controle dos Sayajins</p>
+            </div>
+            
+            <div id="adminLogin" class="auth-form">
+                <div class="form-group">
+                    <label for="adminUsername">Usuário Admin</label>
+                    <input type="text" id="adminUsername" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">Senha Admin</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                
+                <button class="btn btn-primary btn-block" id="adminLoginBtn">
+                    <i class="fas fa-lock"></i> Acessar Painel
+                </button>
+            </div>
+            
+            <div id="adminPanel" style="display: none;">
+                <div class="admin-dashboard">
+                    <!-- Estatísticas -->
+                    <div class="admin-stats">
+                        <h3>Visão Geral do Sistema</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4><i class="fas fa-shopping-cart"></i> Total de Vendas</h4>
+                                <span id="totalSales">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4><i class="fas fa-clock"></i> Pendentes</h4>
+                                <span id="pendingSales">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4><i class="fas fa-check-circle"></i> Aprovadas</h4>
+                                <span id="approvedSales">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4><i class="fas fa-times-circle"></i> Rejeitadas</h4>
+                                <span id="rejectedSales">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4><i class="fas fa-money-bill-wave"></i> Receita Total</h4>
+                                <span id="totalRevenue">R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráficos e Atividades -->
+                    <div class="admin-grid">
+                        <div class="admin-card">
+                            <h4><i class="fas fa-chart-pie"></i> Distribuição de VIPs</h4>
+                            <div class="chart-container">
+                                <div class="simple-chart" id="vipChart"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h4><i class="fas fa-chart-line"></i> Receita (Últimos 7 Dias)</h4>
+                            <div class="chart-container">
+                                <div class="simple-chart" id="revenueChart"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h4><i class="fas fa-bolt"></i> Ações Rápidas</h4>
+                            <div class="quick-actions">
+                                <button class="quick-action-btn" onclick="document.getElementById('refreshBtn').click()">
+                                    <i class="fas fa-sync"></i> Atualizar Dados
+                                </button>
+                                <button class="quick-action-btn" onclick="document.getElementById('exportCSV').click()">
+                                    <i class="fas fa-file-csv"></i> Exportar CSV
+                                </button>
+                                <button class="quick-action-btn" onclick="document.getElementById('exportJSON').click()">
+                                    <i class="fas fa-file-code"></i> Exportar JSON
+                                </button>
+                                <button class="quick-action-btn" onclick="resetFilters()">
+                                    <i class="fas fa-filter"></i> Limpar Filtros
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-card">
+                            <h4><i class="fas fa-history"></i> Atividade Recente</h4>
+                            <div class="recent-activity" id="recentActivity">
+                                <!-- Atividades serão preenchidas via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controles de Filtro -->
+                    <div class="admin-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="userSearch" placeholder="Buscar por usuário, VIP ou cupom...">
+                        </div>
+                        
+                        <select id="statusFilter" class="filter-select">
+                            <option value="all">Todos os Status</option>
+                            <option value="pending_review">Pendentes</option>
+                            <option value="approved">Aprovados</option>
+                            <option value="rejected">Rejeitados</option>
+                        </select>
+                        
+                        <div class="date-filter">
+                            <input type="date" id="dateFrom" title="Data inicial">
+                            <span>até</span>
+                            <input type="date" id="dateTo" title="Data final">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="applyFilters">
+                            <i class="fas fa-filter"></i> Aplicar
+                        </button>
+                        <button class="btn btn-outline" id="resetFilters">
+                            <i class="fas fa-times"></i> Limpar
+                        </button>
+                    </div>
+
+                    <!-- Controles de Exportação -->
+                    <div class="export-controls">
+                        <button class="export-btn" id="exportCSV">
+                            <i class="fas fa-file-csv"></i> Exportar CSV
+                        </button>
+                        <button class="export-btn" id="exportJSON">
+                            <i class="fas fa-file-code"></i> Exportar JSON
+                        </button>
+                    </div>
+
+                    <!-- Lista de Compras -->
+                    <div class="purchases-list">
+                        <h3>Compras Realizadas</h3>
+                        <div id="purchasesTable" class="purchases-table">
+                            <!-- Lista de compras será preenchida via JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" id="refreshBtn">
+                            <i class="fas fa-sync"></i> Atualizar
+                        </button>
+                        <button class="btn btn-outline" id="logoutAdminBtn">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Usuário -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detalhes do Usuário</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div id="modalUserDetails">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/config.js"></script>
+    <script src="js/sync.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin-sync.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Remove loading screen quando a página carregar
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.remove();
+                    }, 500);
+                }, 1000);
+            }
+        });
+
+        // Inicializa multi-device auth globalmente
+        window.multiDeviceAuth = multiDeviceAuth;
+    </script>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "ifmine-railway",
+  "version": "1.0.0",
+  "description": "IFMine VIP System with Backend for Railway",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.3.1",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": ["vip", "minecraft", "dragon-ball", "payment"],
+  "author": "IFMine",
+  "license": "MIT"
+}

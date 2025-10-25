@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFMine - VIPs Dragon Block C</title>
+    <meta name="description" content="IFMine - Sistema de VIPs Dragon Block C">
+    <meta name="keywords" content="minecraft, dragon ball, vip, mods">
+    <meta name="author" content="IFMine">
+    <meta property="og:title" content="IFMine - VIPs Dragon Block C">
+    <meta property="og:description" content="Adquira seus VIPs exclusivos para o mod Dragon Block C">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seuusuario.github.io/ifmine">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--dbz-dark);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    ">
+        <img src="assets/ifmine-logo.png" alt="IFMine" style="height: 80px; margin-bottom: 2rem;">
+        <div class="loading-spinner" style="
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 107, 0, 0.3);
+            border-top: 4px solid var(--dbz-orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        "></div>
+        <p style="margin-top: 1rem; color: var(--dbz-orange);">Carregando...</p>
+    </div>
+
+    <header class="glass-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="assets/ifmine-logo.png" alt="IFMine Logo">
+                <h1>IFMine</h1>
+            </div>
+            <nav class="user-panel" id="userPanel">
+                <!-- Dinâmico via JS -->
+                <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+                <a href="register.html" class="btn btn-primary" id="registerBtn">Registrar</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>Pacotes Exclusivos para o DBC Absolute</h2>
+                <p>Desbloqueie todo o seu potencial dentro do servidor</p>
+                <div class="hero-buttons">
+                    <a href="#vip-section" class="btn btn-primary">Ver VIPs</a>
+                    <a href="register.html" class="btn btn-outline">Começar Agora</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="vip-section" class="vip-section">
+            <h2 class="section-title">Escolha seu Pacote</h2>
+            <div class="vip-options" id="vipOptions">
+                <!-- VIP cards renderizados via JS -->
+            </div>
+        </section>
+    </main>
+    
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assets/ifmine-logo.png" alt="IFMine Icon">
+                <span>IFMine</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Suporte (em andamento)</a>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2025 IFMine. Não afiliado à Mojang ou Microsoft.</p>
+        </div>
+    </footer>
+    
+    <script src="js/config.js"></script>
+    <script src="js/sync.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/vip.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Remove loading screen quando a página carregar
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (loadingScreen) {
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.remove();
+                    }, 500);
+                }, 1000);
+            }
+        });
+
+        // Inicializa multi-device auth globalmente
+        window.multiDeviceAuth = multiDeviceAuth;
+    </script>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
